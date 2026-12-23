@@ -545,3 +545,40 @@ body.materia-lectura .barra-tiempo span { background: linear-gradient(90deg, #c9
   .puerta { min-height: 160px; }
   .puerta-icono { font-size: 3.6em; }
 }
+/* Geometría ampliada y divisibilidad */
+.estanteria { display: flex; flex-direction: column; gap: 0; border: 6px solid #8d6e63; border-radius: 8px; background: #fff8ef; }
+.estante { display: flex; border-bottom: 6px solid #8d6e63; } .estante:last-child { border-bottom: 0; }
+.hueco-estante { width: 2.4em; height: 1.8em; display: inline-flex; align-items: flex-end; justify-content: center; font-size: 2em; }
+.fila-orientacion { display: flex; align-items: center; gap: .4em; flex-wrap: wrap; justify-content: center; }
+.animal-fila { font-size: 2.6em; }
+.mano-lado { font-size: .9em; color: var(--suave); font-weight: bold; }
+.numero-sel { font-size: 1.5em; font-weight: bold; color: var(--azul); min-width: 2em; display: inline-block; text-align: center; }
+.fraccion-tpl.fraccion-op { font-size: 2.2em; font-weight: bold; color: var(--azul); }
+/* Lengua: ordenar, textos y frases */
+.ordenar-huecos { display: flex; gap: .4em; flex-wrap: wrap; justify-content: center; min-height: 2.8em; }
+.ordenar-huecos.vertical { flex-direction: column; align-items: stretch; width: min(100%, 640px); }
+.ordenar-huecos.junto { gap: .15em; }
+.ordenar-hueco { min-width: 3.2em; min-height: 2.6em; border: 3px dashed #b0bec5; border-radius: 12px; background: #f7f9fc; display: inline-flex; align-items: center; justify-content: center; padding: .1em .3em; font: inherit; cursor: pointer; }
+.ordenar-huecos.vertical .ordenar-hueco { justify-content: flex-start; padding: .3em .6em; text-align: left; }
+.ordenar-hueco.bien { border-style: solid; border-color: var(--verde); background: #e3f6ea; }
+.ordenar-banco { display: flex; gap: .5em; flex-wrap: wrap; justify-content: center; }
+.ordenar-casa { min-width: 1em; }
+.ordenar-ficha { font: inherit; font-size: 1.3em; font-weight: bold; color: var(--texto); background: #fff; border: 3px solid var(--azul); border-radius: 12px; padding: .15em .6em; cursor: pointer; box-shadow: 0 3px 0 var(--borde); letter-spacing: .04em; }
+.ordenar-huecos.vertical .ordenar-ficha { font-size: 1em; font-weight: normal; text-align: left; }
+.ordenar-ficha.bien { border-color: var(--verde); background: #e3f6ea; }
+.ordenar-ficha.corregida { border-color: var(--naranja); background: #fff1dd; }
+.texto-lectura { background: #fff; border: 2px solid var(--borde); border-radius: 16px; padding: .6em 1.2em; max-width: 680px; line-height: 1.7; font-size: 1.05em; }
+.texto-lectura h3 { margin: .2em 0 .4em; color: var(--acento, var(--azul)); }
+.texto-lectura p { margin: .3em 0; white-space: pre-line; }
+.texto-lectura.oculto p { filter: blur(6px); user-select: none; }
+mark.resalte { background: #ffe08a; border-radius: 6px; padding: 0 .15em; }
+.opciones.cols-1 { flex-direction: column; align-items: stretch; width: min(100%, 680px); }
+.opciones.cols-1 .opcion { text-align: left; font-weight: normal; color: var(--texto); }
+/* Cubos apilados: selector fácil / difícil y vista desde arriba */
+.selector-modo { display: flex; gap: .5em; justify-content: center; }
+.modo-cubos { background: #fff; color: var(--texto); box-shadow: inset 0 0 0 2px var(--borde); }
+.modo-cubos.activo { background: #fff6d6; box-shadow: inset 0 0 0 3px #f4b400; }
+.vista-arriba-cont { display: flex; flex-direction: column; align-items: center; gap: .2em; }
+.vista-arriba { border-collapse: collapse; }
+.vista-arriba td { width: 2em; height: 2em; border: 2px solid #1565c0; background: #e3f2fd; text-align: center; font-weight: bold; font-size: 1.1em; }
+.vista-arriba td.vacia { background: #eceff1; border-color: #cfd8dc; }

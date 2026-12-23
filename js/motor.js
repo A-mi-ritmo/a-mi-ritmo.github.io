@@ -293,9 +293,8 @@
     S.habs = listaHabilidades();
     if (!S.habs.length) {
       var hayDeMateria = MM.ORDEN_HABILIDADES.some(function (hid) { return MM.materiaDe(hid) === S.materia; });
-      var aviso = S.materia === 'lectura'
-        ? 'Todavía no hay actividades de lectura para ' + S.perfil.curso + 'º. Por ahora la app tiene Sonidos y sílabas y las reglas c/qu y r/rr, que son de 1º a 5º; el resto de contenidos se está preparando. Si quieres que ' + S.perfil.nombre + ' las practique igualmente, actívalas en «📊 Progreso y niveles».'
-        : 'No hay actividades activadas para este alumno. Actívalas en «📊 Progreso y niveles».';
+      var aviso = 'No hay actividades activadas de ' + MM.MATERIAS[S.materia].titulo.toLowerCase() + ' para ' + S.perfil.nombre +
+        ' (o ninguna corresponde al tema elegido). Actívalas o cambia el tema en «📊 Progreso y niveles».';
       if (!hayDeMateria) aviso = 'Todavía no hay actividades de esta materia.';
       MM.qs('#zona').appendChild(MM.el('div', { class: 'final' }, [
         MM.mascota('normal', 110),

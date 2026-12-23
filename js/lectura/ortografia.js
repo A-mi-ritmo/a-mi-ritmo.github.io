@@ -128,7 +128,10 @@
       generar: function (nivel, ctx) {
         var pool = def.frases.filter(function (f) { return f.n === nivel; });
         if (!pool.length) pool = def.frases.filter(function (f) { return f.n <= nivel; });
-        var f = MM.pick(pool), ops = MM.shuffle([f.ok, f.mal]), h;
+        // f.mal puede ser una forma o una lista de formas (p. ej. varios signos de puntuación).
+        var f = MM.pick(pool), malas = [].concat(f.mal);
+        if (ctx && ctx.apoyo) malas = malas.slice(0, 1);
+        var ops = MM.shuffle([f.ok].concat(malas)), h;
         var partes = f.t.split('___');
         var completa = partes.join(f.ok);
         return {
