@@ -42,7 +42,7 @@
         nombre: nombre, curso: curso, avatar: avatar || MM.pick(MM.AVATARES),
         creado: new Date().toISOString(),
         config: { minutos: 12, bloques: BLOQUES_MATES.concat(BLOQUES_LECTURA), versionBloques: 4, tiempoLimite: false,
-          apoyo: apoyo !== false, apoyoLectura: !!apoyoLectura, temaLectura: 0, temaMates: 0 },
+          apoyo: !!apoyo, apoyoLectura: !!apoyoLectura, temaLectura: 0, temaMates: 0 },
         habilidades: {},   // estado adaptativo por habilidad (ver adaptativo.js)
         historial: [],     // últimos intentos
         estrellas: 0, sesiones: 0
