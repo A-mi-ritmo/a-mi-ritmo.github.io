@@ -260,6 +260,64 @@
     };
   };
 
+  /** Ordenar piezas (sílabas, letras, palabras o pasos): se tocan en orden y van ocupando los huecos.
+      correctas: piezas en el orden bueno; extra: piezas de más que no se usan (trampas).
+      opts: { junto: true → se escriben pegadas (sílabas, letras); vertical: true → una debajo de otra (pasos) } */
+  L.ordenar = function (correctas, extra, opts) {
+    opts = opts || {};
+    var piezas = MM.shuffle(correctas.concat(extra || []));
+    var sep = opts.junto ? '' : ' ';
+    return {
+      tipo: 'custom', texto: correctas.join(opts.vertical ? ' → ' : sep), valorCorrecto: correctas.slice(),
+      montar: function (cont, modo) {
+        var huecos = MM.el('div', { class: 'ordenar-huecos' + (opts.vertical ? ' vertical' : '') + (opts.junto ? ' junto' : '') });
+        var banco = MM.el('div', { class: 'ordenar-banco' }), slots = [], fichas = [], bloqueado = false;
+        correctas.forEach(function (x, i) {
+          var s = MM.el(modo === 'print' ? 'span' : 'button', { type: 'button', class: 'ordenar-hueco', 'aria-label': 'Hueco ' + (i + 1) }, [opts.vertical ? MM.el('b', { text: (i + 1) + '. ' }) : null]);
+          s._ficha = null; slots.push(s); huecos.appendChild(s);
+          if (modo !== 'print') s.addEventListener('click', function () { if (bloqueado || !s._ficha) return; var f = s._ficha; s._ficha = null; s.removeChild(f); f._casa.appendChild(f); });
+        });
+        piezas.forEach(function (p) {
+          var casa = MM.el('span', { class: 'ordenar-casa' });
+          var f = MM.el(modo === 'print' ? 'span' : 'button', { type: 'button', class: 'ordenar-ficha', text: p });
+          f._casa = casa; f._t = p;
+          if (modo !== 'print') f.addEventListener('click', function () {
+            if (bloqueado) return;
+            MM.voz.decir(p);
+            if (f.parentNode !== casa) return;   // ya colocada: se quita tocando el hueco
+            var libre = slots.filter(function (s) { return !s._ficha; })[0];
+            if (!libre) return;
+            libre._ficha = f; libre.appendChild(f);
+          });
+          casa.appendChild(f); fichas.push(f); banco.appendChild(casa);
+        });
+        cont.appendChild(huecos); cont.appendChild(banco);
+        if (modo === 'print') { cont.appendChild(MM.el('p', { class: 'pista', text: opts.vertical ? 'Numera los pasos en orden.' : 'Escribe las piezas en orden en los huecos.' })); return null; }
+        cont.appendChild(MM.el('p', { class: 'pista', text: 'Toca las piezas en orden. Para quitar una, toca su hueco.' }));
+        function valor() { return slots.map(function (s) { return s._ficha ? s._ficha._t : null; }); }
+        return {
+          valor: valor,
+          completo: function () { return slots.every(function (s) { return s._ficha; }); },
+          mensajeIncompleto: function () { return 'Todavía quedan huecos vacíos.'; },
+          mostrarSolucion: function () {
+            bloqueado = true;
+            var dados = valor();
+            slots.forEach(function (s, i) {
+              if (s._ficha) { s.removeChild(s._ficha); }
+              s.appendChild(MM.el('span', { class: 'ordenar-ficha ' + (dados[i] === correctas[i] ? 'bien' : 'corregida'), text: correctas[i] }));
+            });
+            banco.hidden = true;
+          },
+          marcarBien: function () { bloqueado = true; slots.forEach(function (s) { s.classList.add('bien'); }); banco.hidden = true; }
+        };
+      },
+      correcto: function (v) {
+        var ok = v.length === correctas.length && v.every(function (x, i) { return x === correctas[i]; });
+        return { ok: ok, tipoError: ok ? null : (opts.tipoError || 'otro') };
+      }
+    };
+  };
+
   // ---------------------------------------------------------------- Escribir
   var FILAS_TECLADO = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm', 'áéíóúü'];
 

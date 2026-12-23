@@ -35,9 +35,14 @@ Actividades adaptativas de **matemáticas** (pensadas para la **discalculia**) y
   - geometría: orientación y coordenadas, ángulos, figuras, perímetro y área, cuerpos y volumen;
   - datos y gráficos;
   - probabilidad.
-- **Lengua:**
+- **Lengua** (todo el libro de 1º a 6º):
   - sonidos y sílabas;
-  - ortografía: todas las reglas de letras de 1º a 6º, por qué/porque, la tilde diacrítica y la acentuación (tónica, tildes, diptongo e hiato).
+  - letras y palabras (letras que se confunden, formar palabras, pseudopalabras);
+  - ortografía: todas las reglas de letras, por qué/porque, la tilde diacrítica y la acentuación;
+  - puntuación;
+  - gramática: clases de palabras, concordancia, la oración y sus complementos;
+  - vocabulario: sinónimos, familias, compuestas, polisemia, frases hechas, refranes, siglas, gentilicios, diccionario;
+  - comprensión: frase y dibujo, adivinanzas, textos propios de cada tipo, ordenar pasos y escuchar.
 - Cada habilidad tiene niveles de 1º a 6º. **Con apoyo:** empieza un curso por debajo, baja con 1 fallo y sube con 3 aciertos seguidos. **Sin apoyo:** empieza en su curso, baja con 2 fallos y sube con 2 aciertos seguidos.
 - Al fallar, se ve la solución explicada y llega otro ejercicio de lo mismo, más fácil.
 
